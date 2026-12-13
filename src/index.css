@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@theme {
+  /* Primary Creative Direction Palette */
+  --color-malachite: #31EC56;
+  --color-razzmatazz: #EF036C;
+  --color-heliotrope: #EE72F8;
+
+  /* Supporting Neutrals */
+  --color-pure-black: #000000;
+  --color-pure-white: #FFFFFF;
+
+  /* Typography System: Rich Editorial Serif + Clean Sans */
+  --font-editorial: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  :root {
+    --bg-foundation: var(--color-pure-white);
+    --text-foundation: var(--color-pure-black);
+    --accent-primary: var(--color-malachite);
+    --accent-highlight: var(--color-razzmatazz);
+    --accent-secondary: var(--color-heliotrope);
+  }
+
+  html {
+    background-color: var(--color-pure-white);
+    color: var(--color-pure-black);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--color-pure-white);
+    color: var(--color-pure-black);
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+  font-optical-sizing: auto;
+}
+
+.font-marquee {
+  font-family: "Syne", "Inter", sans-serif;
+}
+
+/* Continuous seamless marquee animations */
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee-left-slow {
+  animation: marquee-left 48s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-right-med {
+  animation: marquee-right 36s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-left-fast {
+  animation: marquee-left 28s linear infinite;
+  will-change: transform;
+}
+
+.animate-tech-ticker {
+  animation: marquee-left 34s linear infinite;
+  will-change: transform;
+}
+
+.animate-tech-ticker:hover {
+  animation-play-state: paused;
+}
+
+/* Circular spotlight reveal mask on top alternate-identity portrait layer */
+.portrait-reveal-mask {
+  -webkit-mask-image: radial-gradient(
+    circle var(--mr, 0px) at var(--mx, 50%) var(--my, 50%),
+    black 0%,
+    black 54%,
+    rgba(0, 0, 0, 0.35) 76%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle var(--mr, 0px) at var(--mx, 50%) var(--my, 50%),
+    black 0%,
+    black 54%,
+    rgba(0, 0, 0, 0.35) 76%,
+    transparent 100%
+  );
+}
+
+/* Geometric diagonal stripe pattern */
+.bg-diagonal-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 14px,
+    rgba(238, 114, 248, 0.14) 14px,
+    rgba(238, 114, 248, 0.14) 16px
+  );
+}
+
+.bg-diagonal-stripes-dark {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 14px,
+    rgba(0, 0, 0, 0.08) 14px,
+    rgba(0, 0, 0, 0.08) 16px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee-left-slow,
+  .animate-marquee-right-med,
+  .animate-marquee-left-fast,
+  .animate-tech-ticker {
+    animation: none !important;
+  }
+}
